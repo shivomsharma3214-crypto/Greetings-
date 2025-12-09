@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Send Greeting</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+    :root {
+        --bg-dark: #0f0c29;
+        --bg-mid: #302b63;
+        --bg-light: #24243e;
+        --accent: #00ffdd;
+        --text: #ffffff;
+        --btn-grad: linear-gradient(45deg, #f80759, #bc4e9c);
+        --btn-shadow: 0 0 15px rgba(248, 7, 89, 0.6);
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background: linear-gradient(to right, var(--bg-dark), var(--bg-mid), var(--bg-dark));
+        font-family: 'Poppins', sans-serif;
+        color: var(--text);
+        padding: 25px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+    }
+
+    .app-box {
+        width: 100%;
+        max-width: 450px;
+        padding: 25px;
+        background: rgba(0, 0, 0, 0.25);
+        border-radius: 20px;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        text-align: center;
+        box-shadow: 0 0 25px rgba(0,0,0,0.5);
+    }
+
+    h1 {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 20px;
+        background: linear-gradient(45deg, #ffffff, #a1f8ec);
+        -webkit-background-clip: text;
+        color: transparent;
+        text-shadow: 0 0 8px rgba(0,255,221,0.5);
+    }
+
+    select, input {
+        width: 100%;
+        padding: 14px;
+        margin: 12px 0;
+        border-radius: 10px;
+        border: 2px solid var(--accent);
+        background: rgba(0,0,0,0.3);
+        color: var(--text);
+        font-size: 1rem;
+    }
+
+    input::placeholder {
+        color: rgba(255,255,255,0.7);
+    }
+
+    .btn {
+        width: 100%;
+        padding: 14px;
+        border-radius: 50px;
+        border: none;
+        background: var(--btn-grad);
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: white;
+        cursor: pointer;
+        margin-top: 20px;
+        box-shadow: var(--btn-shadow);
+        transition: 0.3s;
+        animation: glow 2s infinite alternate;
+    }
+
+    .btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 25px rgba(248,7,89,0.8);
+    }
+
+    @keyframes glow {
+        from { box-shadow: var(--btn-shadow); }
+        to { box-shadow: 0 0 25px rgba(248,7,89,0.9); }
+    }
+</style>
+</head>
+<body>
+
+<div class="app-box">
+    <h1>Send Greeting</h1>
+
+    <select id="greeting-type">
+        <option value="">Select Greeting Type</option>
+        <option value="Happy Birthday 🎂">Happy Birthday 🎂</option>
+        <option value="Happy Anniversary 💖">Happy Anniversary 💖</option>
+        <option value="Congratulations 🎉">Congratulations 🎉</option>
+        <option value="Best Wishes 🌟">Best Wishes 🌟</option>
+        <option value="Good Luck 🍀">Good Luck 🍀</option>
+    </select>
+
+    <input type="text" id="person-name" placeholder="Person Name (जिसे Greeting भेजनी है)" />
+
+    <input type="tel" id="your-mobile" placeholder="Your Mobile Number" />
+
+    <button class="btn" id="send-btn">Send Greeting on WhatsApp</button>
+</div>
+
+
+<script>
+document.getElementById("send-btn").addEventListener("click", () => {
+    const type = document.getElementById("greeting-type").value;
+    const name = document.getElementById("person-name").value.trim();
+    const mobile = document.getElementById("your-mobile").value.trim();
+
+    if (!type || !name || !mobile) {
+        alert("Please fill all fields!");
+        return;
+    }
+
+    const message = encodeURIComponent(
+        `${type} dear ${name}! ❤️\n\n🎊 A special greeting sent to you!\n📱 Sender: ${mobile}\n\nOpen this Greeting Message now 👇\n${window.location.href}`
+    );
+
+    const whatsappURL = `https://api.whatsapp.com/send?text=${message}`;
+    window.open(whatsappURL, "_blank");
+});
+</script>
+
+</body>
+</html>
+<script type="text/javascript">
+  atOptions = {
+  	'key' : '376a6ecc96b62c6be98fcddeefc23fa5',
+  	'format' : 'iframe',
+  	'height' : 60,
+  	'width' : 468,
+  	'params' : {}
+  };
+</script>
+<script
+  type="text/javascript"
+  src="//www.highperformanceformat.com/376a6ecc96b62c6be98fcddeefc23fa5/invoke.js"
+></script>
+<script type="text/javascript">
+  atOptions = {
+  	'key' : '376a6ecc96b62c6be98fcddeefc23fa5',
+  	'format' : 'iframe',
+  	'height' : 60,
+  	'width' : 468,
+  	'params' : {}
+  };
+</script>
+<script
+  type="text/javascript"
+  src="//www.highperformanceformat.com/376a6ecc96b62c6be98fcddeefc23fa5/invoke.js"
+></script>
